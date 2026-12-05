@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Dentistes — 36 Cabinets Dentaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #091118;
+      --surface: #101C26;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: rgba(255,255,255,0.09);
+      --accent: #14B8A6;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .font-display { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(9, 17, 24, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: 64px; flex-wrap: wrap;
+    }
+    .brand { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.08rem; white-space: nowrap; }
+    .search-box {
+      flex: 1; max-width: 340px; min-width: 210px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.88rem;
+    }
+    .search-box:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .hero { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
+    .hero h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 66ch; font-size: 0.95rem; }
+
+    .city-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+    .city-btn {
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+      padding: 7px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .city-btn.active, .city-btn:hover { background: var(--accent); color: #091118; border-color: var(--accent); }
+
+    .grid {
+      padding: 28px 0 56px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(20, 184, 166, 0.55); }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .card-title { font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+    .card-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .note { font-size: 0.78rem; color: #5EEAD4; }
+    .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn-open { flex: 1; background: var(--accent); color: #091118; }
+    .btn-copy { background: rgba(255,255,255,0.06); border-color: var(--line); color: var(--ink); }
+    .btn-copy:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">Dashboard Dentistes (36)</div>
+      <input type="search" id="search" class="search-box" placeholder="Rechercher cabinet, docteur, ville ou numéro..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Tous les cabinets dentaires (Pack Léger 8 fichiers)</h1>
+      <p>Cliquez sur un cabinet pour ouvrir son site avec les 6 pôles de soins partagés (<code>dental/</code>) et la prise de rendez-vous WhatsApp. Le bouton <strong>Copier Pitch</strong> copie automatiquement le message English + Darija avec le vrai lien.</p>
+      <div class="city-tabs" id="city-tabs">
+        <button type="button" class="city-btn active" data-city="all">Tous (36)</button>
+        <button type="button" class="city-btn" data-city="Casablanca">Casablanca (32)</button><button type="button" class="city-btn" data-city="Mohammedia">Mohammedia (2)</button><button type="button" class="city-btn" data-city="Bouskoura">Bouskoura (2)</button>
+      </div>
+    </section>
+
+    <section class="grid" id="cards-grid"></section>
+  </main>
+
+  <script>
+    const CLINICS = [{"name":"Centre Dentaire Elfaid","slug":"centre-dentaire-elfaid","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 67 68 44","wa":"212660676844","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Elfaid%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"EL"},{"name":"Cabinet Chahid Amina","slug":"cabinet-chahid-amina","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 63 80 60 88","wa":"212663806088","mapsUrl":"https://www.google.com/maps/search/Cabinet%20Chahid%20Amina%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"CA"},{"name":"Benjelloun Abdelilah","slug":"benjelloun-abdelilah","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 33 34 45 53","wa":"212633344553","mapsUrl":"https://www.google.com/maps/search/Benjelloun%20Abdelilah%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0F766E","secondary":"#064E3B","themeMode":"dark","style":"editorial-dark","notes":"","initials":"BA"},{"name":"Centre Dr Mouhibi","slug":"centre-dr-mouhibi","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 02 96 79 59","wa":"212702967959","mapsUrl":"https://www.google.com/maps/search/Centre%20Dr%20Mouhibi%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#1D4ED8","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"MO"},{"name":"Centre Dentaire Hay Hassani","slug":"centre-dentaire-hay-hassani","city":"Casablanca","address":"Hay Hassani, Casablanca","phone":"+212 6 64 91 30 01","wa":"212664913001","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Hay%20Hassani%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#451A03","themeMode":"light","style":"luxury-serif","notes":"","initials":"HH"},{"name":"Dr Chiker Houda","slug":"dr-chiker-houda","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 69 08 09 04","wa":"212669080904","mapsUrl":"https://www.google.com/maps/search/Dr%20Chiker%20Houda%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0891B2","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"","initials":"CH"},{"name":"Dr Berrada Mouhsine","slug":"dr-berrada-mouhsine","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 72 40 04 05","wa":"212672400405","mapsUrl":"https://www.google.com/maps/search/Dr%20Berrada%20Mouhsine%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#059669","secondary":"#065F46","themeMode":"light","style":"daylight-clean","notes":"","initials":"BM"},{"name":"Dr Safae Toulout","slug":"dr-safae-toulout","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 87 08 76 31","wa":"212687087631","mapsUrl":"https://www.google.com/maps/search/Dr%20Safae%20Toulout%20dentiste%20Mohammedia","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"ST"},{"name":"Dr Hakim Saloua","slug":"dr-hakim-saloua","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 92 33 88","wa":"212660923388","mapsUrl":"https://www.google.com/maps/search/Dr%20Hakim%20Saloua%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"HS"},{"name":"Centre Dentaire Les Iris","slug":"centre-dentaire-les-iris","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 71 82 63 28","wa":"212771826328","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Les%20Iris%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"LI"},{"name":"Clinique Californie Dr Lemseffer","slug":"clinique-californie-dr-lemseffer","city":"Casablanca","address":"Quartier Californie, Casablanca","phone":"+212 6 52 52 51 14","wa":"212652525114","mapsUrl":"https://www.google.com/maps/search/Clinique%20Californie%20Dr%20Lemseffer%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#1E293B","themeMode":"light","style":"luxury-serif","notes":"","initials":"CL"},{"name":"Centre Victoria","slug":"centre-victoria","city":"Bouskoura","address":"Victoria / Ville Verte, Bouskoura","phone":"+212 7 66 77 77 85","wa":"212766777785","mapsUrl":"https://www.google.com/maps/search/Centre%20Victoria%20dentiste%20Bouskoura","igHandle":"","igUrl":"","primary":"#1D4ED8","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"VI"},{"name":"Centre Dentaire Rais","slug":"centre-dentaire-rais","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 32 74 55 01","wa":"212632745501","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Rais%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#451A03","themeMode":"light","style":"luxury-serif","notes":"","initials":"RA"},{"name":"Centre Dentaire Leghtas","slug":"centre-dentaire-leghtas","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 80 40 40 60","wa":"212680404060","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Leghtas%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0891B2","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"","initials":"LE"},{"name":"Docteur Abdellatif Amor","slug":"docteur-abdellatif-amor","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 32 52 54 44","wa":"212632525444","mapsUrl":"https://www.google.com/maps/search/Docteur%20Abdellatif%20Amor%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#059669","secondary":"#065F46","themeMode":"light","style":"daylight-clean","notes":"","initials":"AA"},{"name":"Centre Dentaire Alami","slug":"centre-dentaire-alami","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 70 73 37 61","wa":"212770733761","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Alami%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"AL"},{"name":"Centre Dentaire Laghlaly","slug":"centre-dentaire-laghlaly","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 20 40 25 25","wa":"212720402525","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Laghlaly%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"LA"},{"name":"Cabinet Dr Azim Sara","slug":"cabinet-dr-azim-sara","city":"Bouskoura","address":"Bouskoura, Maroc","phone":"+212 6 64 64 24 68","wa":"212664642468","mapsUrl":"https://www.google.com/maps/search/Cabinet%20Dr%20Azim%20Sara%20dentiste%20Bouskoura","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"AS"},{"name":"Centre Dentaire Sekkat","slug":"centre-dentaire-sekkat","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 69 20 30 15","wa":"212669203015","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Sekkat%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0F766E","secondary":"#064E3B","themeMode":"dark","style":"editorial-dark","notes":"","initials":"SE"},{"name":"Dr Akallal Meryem","slug":"dr-akallal-meryem","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 15 68 23 24","wa":"212615682324","mapsUrl":"https://www.google.com/maps/search/Dr%20Akallal%20Meryem%20dentiste%20Casablanca","igHandle":"@dr.akallalmeryem","igUrl":"https://www.instagram.com/dr.akallalmeryem/","primary":"#0D9488","secondary":"#115E59","themeMode":"light","style":"luxury-serif","notes":"","initials":"AM"},{"name":"Dr Chraibi Abdelmalek","slug":"dr-chraibi-abdelmalek","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 65 81 60 19","wa":"212665816019","mapsUrl":"https://www.google.com/maps/search/Dr%20Chraibi%20Abdelmalek%20dentiste%20Casablanca","igHandle":"@dentiste.casablanca","igUrl":"https://www.instagram.com/dentiste.casablanca/","primary":"#0284C7","secondary":"#0F172A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CA"},{"name":"Gauthier Smile Care","slug":"gauthier-smile-care","city":"Casablanca","address":"Quartier Gauthier, Casablanca","phone":"+212 6 94 43 71 95","wa":"212694437195","mapsUrl":"https://www.google.com/maps/search/Gauthier%20Smile%20Care%20dentiste%20Casablanca","igHandle":"@gauthier.smile.care","igUrl":"https://www.instagram.com/gauthier.smile.care/","primary":"#0F766E","secondary":"#0F172A","themeMode":"dark","style":"luxury-serif","notes":"","initials":"GS"},{"name":"Centre Dentaire MORTADA","slug":"centre-dentaire-mortada","city":"Casablanca","address":"Oulfa, Casablanca","phone":"+212 6 61 44 06 23","wa":"212661440623","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20MORTADA%20dentiste%20Casablanca","igHandle":"@centre_dentaire_mortada","igUrl":"https://www.instagram.com/centre_dentaire_mortada/","primary":"#1D4ED8","secondary":"#0F172A","themeMode":"light","style":"daylight-clean","notes":"","initials":"MO"},{"name":"ArtSmile","slug":"artsmile","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 88 12 16 59","wa":"212688121659","mapsUrl":"https://www.google.com/maps/search/ArtSmile%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"AR"},{"name":"Dr Chibraoui","slug":"dr-chibraoui","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 64 37 78 35","wa":"212764377835","mapsUrl":"https://www.google.com/maps/search/Dr%20Chibraoui%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CH"},{"name":"Dr Boukhris Sara","slug":"dr-boukhris-sara","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 33 91 83 91","wa":"212633918391","mapsUrl":"https://www.google.com/maps/search/Dr%20Boukhris%20Sara%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"BS"},{"name":"Smilera Mohammedia","slug":"smilera-mohammedia","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 60 60 25 13","wa":"212660602513","mapsUrl":"https://www.google.com/maps/search/Smilera%20Mohammedia%20dentiste%20Mohammedia","igHandle":"","igUrl":"","primary":"#0F766E","secondary":"#064E3B","themeMode":"dark","style":"editorial-dark","notes":"","initials":"SM"},{"name":"House of Smiles","slug":"house-of-smiles","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 63 33 19 97","wa":"212663331997","mapsUrl":"https://www.google.com/maps/search/House%20of%20Smiles%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#0F172A","themeMode":"dark","style":"luxury-serif","notes":"","initials":"HO"},{"name":"Clinique dentaire Ramadan Nadia","slug":"clinique-dentaire-ramadan-nadia","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 89 86 15 20","wa":"212689861520","mapsUrl":"https://www.google.com/maps/search/Clinique%20dentaire%20Ramadan%20Nadia%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#451A03","themeMode":"light","style":"luxury-serif","notes":"","initials":"RN"},{"name":"Basma Orthodontiste (Dr Aoutnil)","slug":"basma-orthodontiste-dr-aoutnil","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 00 64 23 42","wa":"212600642342","mapsUrl":"https://www.google.com/maps/search/Basma%20Orthodontiste%20(Dr%20Aoutnil)%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0891B2","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"Spécialité Orthodontie — mettre en avant aligneurs & ODF","initials":"BO"},{"name":"Oulfa Dental Clinic (Dr Soukaina)","slug":"oulfa-dental-clinic-dr-soukaina","city":"Casablanca","address":"Oulfa, Casablanca","phone":"+212 6 06 35 03 51","wa":"212606350351","mapsUrl":"https://www.google.com/maps/search/Oulfa%20Dental%20Clinic%20(Dr%20Soukaina)%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#059669","secondary":"#065F46","themeMode":"light","style":"daylight-clean","notes":"","initials":"OC"},{"name":"Geneva Dental Center Oulfa","slug":"geneva-dental-center-oulfa","city":"Casablanca","address":"Oulfa, Casablanca","phone":"+212 6 27 57 58 67","wa":"212627575867","mapsUrl":"https://www.google.com/maps/search/Geneva%20Dental%20Center%20Oulfa%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"GO"},{"name":"Centre Dentaire Al Adarissa","slug":"centre-dentaire-al-adarissa","city":"Casablanca","address":"Sidi Moumen, Casablanca","phone":"+212 6 82 76 04 00","wa":"212682760400","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Al%20Adarissa%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"AA"},{"name":"Riad El Bernoussi Dental Center","slug":"riad-el-bernoussi-dental-center","city":"Casablanca","address":"Sidi Bernoussi, Casablanca","phone":"+212 6 84 84 33 34","wa":"212684843334","mapsUrl":"https://www.google.com/maps/search/Riad%20El%20Bernoussi%20Dental%20Center%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"RE"},{"name":"Dentiste de garde Casablanca","slug":"dentiste-de-garde-casablanca","city":"Casablanca","address":"Casablanca — Urgences & Garde","phone":"+212 6 06 91 91 95","wa":"212606919195","mapsUrl":"https://www.google.com/maps/search/Dentiste%20de%20garde%20Casablanca%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"Urgences dentaires — prise de RDV rapide mise en avant","initials":"DD"},{"name":"Dr Maaraf Salma","slug":"dr-maaraf-salma","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 81 18 15 38","wa":"212681181538","mapsUrl":"https://www.google.com/maps/search/Dr%20Maaraf%20Salma%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#1D4ED8","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"Actuellement Linktree seul — site complet recommandé","initials":"MS"}];
+    const grid = document.getElementById('cards-grid');
+    let activeCity = 'all';
+
+    function getBaseUrl() {
+      const raw = window.location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+      return raw.endsWith('/') ? raw : raw + '/';
+    }
+
+    function renderCards() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      grid.innerHTML = '';
+      CLINICS.forEach((c) => {
+        const matchCity = activeCity === 'all' || c.city === activeCity;
+        const matchSearch = !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.address.toLowerCase().includes(q) || c.phone.toLowerCase().includes(q);
+        if (!matchCity || !matchSearch) return;
+
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="crest" style="background:${c.secondary};color:${c.primary};border:2px solid ${c.primary};">${c.initials}</div>
+            <div>
+              <h2 class="card-title">${c.name}</h2>
+              <div class="card-meta tabular">${c.city} · ${c.phone}${c.igHandle ? ' · ' + c.igHandle : ''}</div>
+            </div>
+          </div>
+          ${c.notes ? `<div class="note">${c.notes}</div>` : ''}
+          <div class="actions">
+            <a href="./site.html?c=${encodeURIComponent(c.slug)}" target="_blank" rel="noopener noreferrer" class="btn btn-open">Ouvrir le site ↗</a>
+            <button type="button" class="btn btn-copy" data-slug="${c.slug}">Copier Pitch</button>
+          </div>
+        `;
+        card.querySelector('.btn-copy').addEventListener('click', (e) => {
+          const url = getBaseUrl() + 'site.html?c=' + encodeURIComponent(c.slug);
+          const msg = `Salam ${c.name} team! Hope the clinic is doing great.\n\nAlready gadit likom had l-preview dyal site web khass b ${c.name} (${c.city}) fih les spécialités (implantologie, blanchiment, orthodontie...) + prise de rendez-vous directe f WhatsApp:\n${url}\n\nPaiement merra wehda (bla frais mensuels) o n-9dro n-bdlo fih les photos o les tarifs dyalkom f 10 minutes. Goulo liya ra2ykom!`;
+          navigator.clipboard.writeText(msg).then(() => {
+            e.target.textContent = 'Copié !';
+            setTimeout(() => { e.target.textContent = 'Copier Pitch'; }, 1500);
+          });
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('search').addEventListener('input', renderCards);
+    document.querySelectorAll('.city-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.city-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCity = btn.getAttribute('data-city');
+        renderCards();
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

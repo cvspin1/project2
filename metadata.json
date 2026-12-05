@@ -1,0 +1,6 @@
+{
+  "name": "OMS CARS - Location de voitures Marrakech",
+  "description": "Site vitrine et réservation WhatsApp pour OMS CARS RENTAL à Marrakech et Aéroport Marrakech-Ménara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

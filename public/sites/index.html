@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Agences — 37 Sites Location de Voitures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #13161E;
+      --ink: #F8FAFC;
+      --muted: #9CA3AF;
+      --line: rgba(255,255,255,0.09);
+      --accent: #F59E0B;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .font-display { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.025em; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 13, 18, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: 64px; flex-wrap: wrap;
+    }
+    .brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 1.08rem; white-space: nowrap; }
+    .search-box {
+      flex: 1; max-width: 340px; min-width: 210px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.88rem;
+    }
+    .search-box:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .hero { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
+    .hero h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 65ch; font-size: 0.95rem; }
+
+    .city-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+    .city-btn {
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+      padding: 7px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .city-btn.active, .city-btn:hover { background: var(--accent); color: #0B0D12; border-color: var(--accent); }
+
+    .grid {
+      padding: 28px 0 56px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.45); }
+    .card.hidden { display: none; }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .card-title { font-size: 1.12rem; font-weight: 800; line-height: 1.2; }
+    .card-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .note { font-size: 0.78rem; color: #FBBF24; }
+    .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+    }
+    .btn-open { flex: 1; background: var(--accent); color: #0B0D12; }
+    .btn-copy { background: rgba(255,255,255,0.06); border-color: var(--line); color: var(--ink); }
+    .btn-copy:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">Dashboard Locations (37)</div>
+      <input type="search" id="search" class="search-box" placeholder="Rechercher une agence, ville ou numéro..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Toutes les agences (Pack Léger 12 fichiers)</h1>
+      <p>Cliquez sur une agence pour ouvrir son site avec les 10 voitures partagées (<code>fleet/</code>). Le bouton <strong>Copier Pitch</strong> copie automatiquement le message English + Darija avec le vrai lien du site.</p>
+      <div class="city-tabs" id="city-tabs">
+        <button type="button" class="city-btn active" data-city="all">Toutes (37)</button>
+        <button type="button" class="city-btn" data-city="Casablanca">Casablanca (28)</button><button type="button" class="city-btn" data-city="Mohammedia">Mohammedia (3)</button><button type="button" class="city-btn" data-city="Rabat">Rabat (2)</button><button type="button" class="city-btn" data-city="Fès">Fès (2)</button><button type="button" class="city-btn" data-city="Kénitra">Kénitra (2)</button>
+      </div>
+    </section>
+
+    <section class="grid" id="cards-grid"></section>
+  </main>
+
+  <script>
+    const AGENCIES = [{"name":"Jazz Car","slug":"jazz-car","city":"Casablanca","address":"605 Rue Goulmima, Quartier Racine, Casablanca 20250","phone":"+212 6 73 08 17 09","wa":"212673081709","mapsUrl":"https://www.google.com/maps/search/Jazz%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#111827","themeMode":"dark","style":"luxury-serif","notes":"","initials":"JC"},{"name":"BenafCars","slug":"benafcars","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 56 15 09","wa":"212661561509","mapsUrl":"https://www.google.com/maps/search/BenafCars%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"daylight-clean","notes":"","initials":"BE"},{"name":"Calidad Car","slug":"calidad-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 64 77 42","wa":"212661647742","mapsUrl":"https://www.google.com/maps/search/Calidad%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#10B981","secondary":"#064E3B","themeMode":"dark","style":"athletic-bold","notes":"","initials":"CC"},{"name":"Sisko Car","slug":"sisko-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 26 70 32 75","wa":"212626703275","mapsUrl":"https://www.google.com/maps/search/Sisko%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"","initials":"SC"},{"name":"Loubicar","slug":"loubicar","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 11 91 10 56","wa":"212611911056","mapsUrl":"https://www.google.com/maps/search/Loubicar%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"","initials":"LO"},{"name":"Chaabi Auto","slug":"chaabi-auto","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 62 37 08 10","wa":"212662370810","mapsUrl":"https://www.google.com/maps/search/Chaabi%20Auto%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CA"},{"name":"Carablanca Traveling","slug":"carablanca-traveling","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 77 77 22 51","wa":"212677772251","mapsUrl":"https://www.google.com/maps/search/Carablanca%20Traveling%20location%20de%20voiture%20Casablanca","igHandle":"@carablanca.traveling","igUrl":"https://www.instagram.com/carablanca.traveling/","primary":"#0EA5E9","secondary":"#0F172A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CT"},{"name":"Camilian Car","slug":"camilian-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 5 22 40 93 53","wa":"212522409353","mapsUrl":"https://www.google.com/maps/search/Camilian%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"Téléphone fixe (05 22) — vérifier mobile WhatsApp","initials":"CC"},{"name":"Mouni Rent Car","slug":"mouni-rent-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 54 72 32","wa":"212661547232","mapsUrl":"https://www.google.com/maps/search/Mouni%20Rent%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"","initials":"MR"},{"name":"Chakir Car","slug":"chakir-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 62 01 71 17","wa":"212662017117","mapsUrl":"https://www.google.com/maps/search/Chakir%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#EA580C","secondary":"#18181B","themeMode":"dark","style":"athletic-bold","notes":"","initials":"CC"},{"name":"Soft Drive Car","slug":"soft-drive-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 99 61 80","wa":"212660996180","mapsUrl":"https://www.google.com/maps/search/Soft%20Drive%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"luxury-serif","notes":"","initials":"SD"},{"name":"Issal Car","slug":"issal-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 99 00 79","wa":"212661990079","mapsUrl":"https://www.google.com/maps/search/Issal%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"editorial-dark","notes":"","initials":"IC"},{"name":"Location Hills Car","slug":"location-hills-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 73 41 49","wa":"212660734149","mapsUrl":"https://www.google.com/maps/search/Location%20Hills%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"","initials":"LH"},{"name":"Souini Cars","slug":"souini-cars","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 44 51 21","wa":"212661445121","mapsUrl":"https://www.google.com/maps/search/Souini%20Cars%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"daylight-clean","notes":"","initials":"SC"},{"name":"Advice Cars","slug":"advice-cars","city":"Casablanca","address":"Aïn Sebaâ, Casablanca","phone":"+212 6 61 69 66 02","wa":"212661696602","mapsUrl":"https://www.google.com/maps/search/Advice%20Cars%20location%20de%20voiture%20Casablanca","igHandle":"@advicecars1","igUrl":"https://www.instagram.com/advicecars1/","primary":"#F59E0B","secondary":"#09090B","themeMode":"dark","style":"athletic-bold","notes":"","initials":"AC"},{"name":"D Car","slug":"d-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"À compléter","wa":"212600000000","mapsUrl":"https://www.google.com/maps/search/D%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"Numéro manquant (bla nmra) — à compléter","initials":"DC"},{"name":"Y-one Rent Car","slug":"y-one-rent-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 62 68 39 29","wa":"212662683929","mapsUrl":"https://www.google.com/maps/search/Y-one%20Rent%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"","initials":"YO"},{"name":"Carosselle Car","slug":"carosselle-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 62 70 52 92","wa":"212662705292","mapsUrl":"https://www.google.com/maps/search/Carosselle%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CC"},{"name":"Avenir Kamil","slug":"avenir-kamil","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 63 65 50 67","wa":"212663655067","mapsUrl":"https://www.google.com/maps/search/Avenir%20Kamil%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#D97706","secondary":"#451A03","themeMode":"dark","style":"luxury-serif","notes":"","initials":"AK"},{"name":"Tarmil Car","slug":"tarmil-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"À compléter","wa":"212600000000","mapsUrl":"https://www.google.com/maps/search/Tarmil%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"Numéro manquant (bla nmra) — à compléter","initials":"TC"},{"name":"Hidaly Car","slug":"hidaly-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 68 57 48 48","wa":"212668574848","mapsUrl":"https://www.google.com/maps/search/Hidaly%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"","initials":"HC"},{"name":"JessyCar","slug":"jessycar","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 64 27 30","wa":"212661642730","mapsUrl":"https://www.google.com/maps/search/JessyCar%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#EA580C","secondary":"#18181B","themeMode":"dark","style":"athletic-bold","notes":"","initials":"JE"},{"name":"Gouzi Car","slug":"gouzi-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 15 06 31 05","wa":"212615063105","mapsUrl":"https://www.google.com/maps/search/Gouzi%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"luxury-serif","notes":"","initials":"GC"},{"name":"Benmou Eco Car","slug":"benmou-eco-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 64 61 04 89","wa":"212664610489","mapsUrl":"https://www.google.com/maps/search/Benmou%20Eco%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"editorial-dark","notes":"","initials":"BE"},{"name":"RLC Rent a Car","slug":"rlc-rent-a-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 57 55 59","wa":"212660575559","mapsUrl":"https://www.google.com/maps/search/RLC%20Rent%20a%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#F59E0B","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"","initials":"RR"},{"name":"Idk Car (MTcar)","slug":"idk-car-mtcar","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 61 13 05 78","wa":"212661130578","mapsUrl":"https://www.google.com/maps/search/Idk%20Car%20(MTcar)%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"daylight-clean","notes":"","initials":"IC"},{"name":"Maître Car","slug":"maitre-car","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 15 10 01 61","wa":"212615100161","mapsUrl":"https://www.google.com/maps/search/Ma%C3%AEtre%20Car%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#10B981","secondary":"#064E3B","themeMode":"dark","style":"athletic-bold","notes":"","initials":"MT"},{"name":"Fouzi Automobile","slug":"fouzi-automobile","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 65 02 38 57","wa":"212665023857","mapsUrl":"https://www.google.com/maps/search/Fouzi%20Automobile%20location%20de%20voiture%20Casablanca","igHandle":"","igUrl":"","primary":"#C2410C","secondary":"#7C2D12","themeMode":"light","style":"luxury-serif","notes":"","initials":"FA"},{"name":"Get In Drive","slug":"get-in-drive","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 50 23 54 59","wa":"212650235459","mapsUrl":"https://www.google.com/maps/search/Get%20In%20Drive%20location%20de%20voiture%20Mohammedia","igHandle":"","igUrl":"","primary":"#E11D48","secondary":"#881337","themeMode":"dark","style":"athletic-bold","notes":"","initials":"GI"},{"name":"Atini Car","slug":"atini-car","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 35 31 56 17","wa":"212635315617","mapsUrl":"https://www.google.com/maps/search/Atini%20Car%20location%20de%20voiture%20Mohammedia","igHandle":"","igUrl":"","primary":"#2563EB","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"AC"},{"name":"Amiri Lux Cars","slug":"amiri-lux-cars","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 06 12 67 45","wa":"212606126745","mapsUrl":"https://www.google.com/maps/search/Amiri%20Lux%20Cars%20location%20de%20voiture%20Mohammedia","igHandle":"","igUrl":"","primary":"#D4AF37","secondary":"#111111","themeMode":"dark","style":"luxury-serif","notes":"","initials":"AL"},{"name":"Positif Car","slug":"positif-car","city":"Rabat","address":"Rabat, Maroc","phone":"+212 6 10 61 46 86","wa":"212610614686","mapsUrl":"https://www.google.com/maps/search/Positif%20Car%20location%20de%20voiture%20Rabat","igHandle":"","igUrl":"","primary":"#06B6D4","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"","initials":"PC"},{"name":"HBS Car","slug":"hbs-car","city":"Rabat","address":"Rabat, Maroc","phone":"+212 6 61 45 44 61","wa":"212661454461","mapsUrl":"https://www.google.com/maps/search/HBS%20Car%20location%20de%20voiture%20Rabat","igHandle":"","igUrl":"","primary":"#7C3AED","secondary":"#4C1D95","themeMode":"light","style":"daylight-clean","notes":"","initials":"HC"},{"name":"BMD Car","slug":"bmd-car","city":"Fès","address":"Fès, Maroc","phone":"+212 6 63 18 11 91","wa":"212663181191","mapsUrl":"https://www.google.com/maps/search/BMD%20Car%20location%20de%20voiture%20F%C3%A8s","igHandle":"","igUrl":"","primary":"#EA580C","secondary":"#18181B","themeMode":"dark","style":"athletic-bold","notes":"","initials":"BC"},{"name":"Elkouhencar","slug":"elkouhencar","city":"Fès","address":"Fès, Maroc","phone":"+212 6 61 70 38 28","wa":"212661703828","mapsUrl":"https://www.google.com/maps/search/Elkouhencar%20location%20de%20voiture%20F%C3%A8s","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"luxury-serif","notes":"","initials":"EL"},{"name":"Sbiyaa Car","slug":"sbiyaa-car","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 6 45 21 31 91","wa":"212645213191","mapsUrl":"https://www.google.com/maps/search/Sbiyaa%20Car%20location%20de%20voiture%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#111827","themeMode":"dark","style":"editorial-dark","notes":"","initials":"SC"},{"name":"Rent Elmrdi Luxury Cars","slug":"rent-elmrdi-luxury-cars","city":"Kénitra","address":"Kénitra, Maroc","phone":"+212 6 67 22 67 21","wa":"212667226721","mapsUrl":"https://www.google.com/maps/search/Rent%20Elmrdi%20Luxury%20Cars%20location%20de%20voiture%20K%C3%A9nitra","igHandle":"","igUrl":"","primary":"#CA8A04","secondary":"#09090B","themeMode":"dark","style":"luxury-serif","notes":"","initials":"RE"}];
+    const grid = document.getElementById('cards-grid');
+    let activeCity = 'all';
+
+    function getBaseUrl() {
+      const raw = window.location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+      return raw.endsWith('/') ? raw : raw + '/';
+    }
+
+    function renderCards() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      grid.innerHTML = '';
+      AGENCIES.forEach((a) => {
+        const matchCity = activeCity === 'all' || a.city === activeCity;
+        const matchSearch = !q || a.name.toLowerCase().includes(q) || a.city.toLowerCase().includes(q) || a.phone.toLowerCase().includes(q);
+        if (!matchCity || !matchSearch) return;
+
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="crest" style="background:${a.secondary};color:${a.primary};border:2px solid ${a.primary};">${a.initials}</div>
+            <div>
+              <h2 class="card-title">${a.name}</h2>
+              <div class="card-meta tabular">${a.city} · ${a.phone}</div>
+            </div>
+          </div>
+          ${a.notes ? `<div class="note">${a.notes}</div>` : ''}
+          <div class="actions">
+            <a href="./site.html?c=${encodeURIComponent(a.slug)}" target="_blank" rel="noopener noreferrer" class="btn btn-open">Ouvrir le site ↗</a>
+            <button type="button" class="btn btn-copy" data-slug="${a.slug}">Copier Pitch</button>
+          </div>
+        `;
+        card.querySelector('.btn-copy').addEventListener('click', (e) => {
+          const url = getBaseUrl() + 'site.html?c=' + encodeURIComponent(a.slug);
+          const msg = `Salam ${a.name} team! Hope business is going great.\n\nAlready gadit likom had l-preview dyal site web khass b ${a.name} (${a.city}) b 10 tomobilat + calculateur automatique dyal l-prix b l-iyam li kay-sifet l-commande directement l WhatsApp (0% commission):\n${url}\n\nPaiement merra wehda o n-9dro n-bdlo fih tomobilat dyalkom f 10 minutes. Goulo liya ra2ykom!`;
+          navigator.clipboard.writeText(msg).then(() => {
+            e.target.textContent = 'Copié !';
+            setTimeout(() => { e.target.textContent = 'Copier Pitch'; }, 1500);
+          });
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('search').addEventListener('input', renderCards);
+    document.querySelectorAll('.city-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.city-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCity = btn.getAttribute('data-city');
+        renderCards();
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

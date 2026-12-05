@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabinet Dentaire</title>
+  <meta name="description" content="Soins dentaires modernes, implantologie, orthodontie, blanchiment LED et prise de rendez-vous directe sur WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --header-bg: rgba(248, 250, 252, 0.92);
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.09);
+      --accent: #0D9488;
+      --accent-2: #134E4A;
+      --accent-ink: #FFFFFF;
+      --radius-lg: 22px;
+      --radius-md: 12px;
+      --display-font: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      --hero-glow: none;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-display {
+      font-family: var(--display-font);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; min-height: 68px;
+    }
+    .brand-mark {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--display-font);
+      font-weight: 800; font-size: 1.05rem;
+      white-space: nowrap; flex-shrink: 0; max-width: 280px;
+    }
+    .brand-mark span { overflow: hidden; text-overflow: ellipsis; }
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      white-space: nowrap; flex-shrink: 0;
+      transition: color 0.18s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    @media (min-width: 880px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 20px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 0.9rem; border: 1px solid transparent;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.18s var(--ease), opacity 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-secondary {
+      background: var(--surface-2); border-color: var(--line); color: var(--ink);
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .hero {
+      padding: 36px 0 56px;
+      background-image: var(--hero-glow);
+    }
+    .hero-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 28px;
+    }
+    .location-line {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .lang-bar {
+      display: inline-flex; gap: 4px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    }
+    .lang-btn {
+      background: transparent; border: none; padding: 5px 11px; min-height: 32px;
+      border-radius: 7px; font-size: 0.78rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 36px; align-items: stretch;
+    }
+    @media (min-width: 920px) { .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 44px; } }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; }
+    .hero-kicker { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      font-weight: 800; line-height: 1.07;
+      margin-bottom: 16px; max-width: 18ch;
+    }
+    .hero-desc { color: var(--muted); font-size: 1.02rem; max-width: 52ch; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 14px; padding-top: 18px;
+      border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted);
+    }
+    .hero-meta strong { color: var(--ink); }
+
+    .hero-stage {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      min-height: 350px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .hero-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .hero-stage:hover img { transform: scale(1.04); }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgba(11,15,20,0.9) 0%, rgba(11,15,20,0.32) 55%, transparent 100%);
+    }
+    .stage-overlay {
+      position: relative; z-index: 2; padding: 24px; color: #FFFFFF;
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
+    }
+
+    .kpi-row {
+      margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    @media (min-width: 760px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 16px 18px;
+    }
+    .kpi-val {
+      font-family: var(--display-font);
+      font-size: 1.55rem; font-weight: 800; color: var(--accent); line-height: 1.1;
+    }
+    .kpi-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    .section { padding: 64px 0; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 28px;
+    }
+    .section-title { font-size: clamp(1.65rem, 2.8vw, 2.35rem); font-weight: 800; }
+
+    .filter-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+    }
+    .filter-tab {
+      background: transparent; border: none; padding: 7px 14px; min-height: 36px;
+      border-radius: 7px; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .filter-tab.active, .filter-tab:hover { background: var(--accent); color: var(--accent-ink); }
+
+    .care-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px;
+    }
+    .care-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .care-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .care-card.is-hidden { display: none; }
+    .care-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); position: relative; }
+    .care-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
+    .care-card:hover .care-photo img { transform: scale(1.05); }
+    .care-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .care-meta { font-size: 0.8rem; font-weight: 600; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+    .care-meta strong { color: var(--accent); }
+    .care-title { font-size: 1.18rem; font-weight: 800; }
+    .care-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .care-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .care-price { font-size: 0.96rem; font-weight: 800; color: var(--accent); }
+
+    .rdv-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .rdv-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 900px) { .rdv-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .panel {
+      background: var(--bg); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 24px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select {
+      min-height: 44px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); padding: 10px 14px; color: var(--ink);
+    }
+    .quote-row { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.92rem; padding: 6px 0; gap: 12px; }
+    .quote-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid var(--line); padding-top: 14px; margin: 12px 0 18px;
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .quote-total span:last-child { color: var(--accent); font-size: 1.35rem; }
+    #wa-ready-box {
+      display: none; margin-top: 12px; padding: 12px; border-radius: var(--radius-md);
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); font-size: 0.85rem;
+    }
+    #wa-ready-box.visible { display: block; }
+    #wa-ready-link { display: inline-block; margin-top: 4px; font-weight: 800; color: #16A34A; text-decoration: underline; }
+
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .site-footer { padding: 26px 0 34px; color: var(--muted); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    .wa-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 45;
+      width: 50px; height: 50px; border-radius: 14px;
+      background: #22C55E; color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.35);
+    }
+    html[dir="rtl"] .wa-fab { right: auto; left: 18px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-mark">
+        <span id="brand-mark-wrap" style="display:inline-flex;"></span>
+        <span id="brand-name">Cabinet Dentaire</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#soins" data-i18n="navCare">Soins & Spécialités</a>
+        <a href="#rendez-vous" data-i18n="navRdv">Rendez-vous</a>
+        <a href="#contact" data-i18n="navContact">Cabinet & Maps</a>
+      </nav>
+
+      <a href="#rendez-vous" class="btn btn-primary" data-i18n="ctaRdv">Prendre RDV</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-toolbar">
+          <div class="location-line">
+            <span data-i18n="locPrefix">Cabinet Dentaire à</span>
+            <strong id="hero-city">Casablanca</strong>
+            <span aria-hidden="true">·</span>
+            <span id="hero-phone">+212 6 00 00 00 00</span>
+          </div>
+          <div class="lang-bar" role="group" aria-label="Langue">
+            <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker" data-i18n="heroKicker">Soins Dentaires, Esthétique & Implantologie</div>
+            <h1 class="hero-title" data-i18n="heroTitle">Votre sourire entre des mains expertes</h1>
+            <p class="hero-desc" data-i18n="heroDesc">Plateau technique de dernière génération, protocoles d’hygiène stricts, soins sans douleur et prise de rendez-vous immédiate sur WhatsApp.</p>
+            <div class="hero-actions">
+              <a href="#rendez-vous" class="btn btn-primary" data-i18n="heroCta1">Prendre rendez-vous</a>
+              <a href="#soins" class="btn btn-secondary" data-i18n="heroCta2">Découvrir nos soins</a>
+            </div>
+            <div class="hero-meta">
+              <span><strong data-i18n="hl1">Radiologie & Scanner 3D</strong></span>
+              <span aria-hidden="true">·</span>
+              <span><strong data-i18n="hl2">Stérilisation certifiée</strong></span>
+              <span aria-hidden="true">·</span>
+              <span><strong data-i18n="hl3">Urgences prises en charge</strong></span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <img id="hero-img" src="dental/family.jpg" alt="Cabinet Dentaire" referrerpolicy="no-referrer" />
+            <div class="hero-scrim"></div>
+            <div class="stage-overlay">
+              <div>
+                <div id="stage-meta" style="font-size:0.82rem;font-weight:700;color:var(--accent);">Casablanca</div>
+                <h2 id="stage-title" class="font-display" style="font-size:1.55rem;line-height:1.15;">Cabinet Dentaire</h2>
+                <div style="font-size:0.95rem;font-weight:600;color:rgba(255,255,255,0.85);" data-i18n="stageSub">Consultations sur RDV & Urgences</div>
+              </div>
+              <a href="#rendez-vous" class="btn btn-primary" data-i18n="heroBookBtn">Réserver un créneau</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-row tabular">
+          <div class="kpi-card">
+            <div class="kpi-val">6</div>
+            <div class="kpi-lbl" data-i18n="kpi1">Pôles de soins dentaires</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">100%</div>
+            <div class="kpi-lbl" data-i18n="kpi2">Stérilisation autoclave classe B</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">3D</div>
+            <div class="kpi-lbl" data-i18n="kpi3">Diagnostic numérique & imagerie</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">Direct</div>
+            <div class="kpi-lbl" data-i18n="kpi4">Confirmation RDV sur WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="soins">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="hero-kicker" data-i18n="careKicker">Nos Spécialités</div>
+            <h2 class="section-title" data-i18n="careTitle">Des soins dentaires complets et rassurants</h2>
+          </div>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-cat="all" data-i18n="catAll">Tous</button>
+            <button type="button" class="filter-tab" data-cat="Prévention">Prévention</button>
+            <button type="button" class="filter-tab" data-cat="Esthétique">Esthétique</button>
+            <button type="button" class="filter-tab" data-cat="Chirurgie & Ortho">Chirurgie & Ortho</button>
+          </div>
+        </div>
+
+        <div class="care-grid" id="care-grid"></div>
+      </div>
+    </section>
+
+    <section class="section rdv-section" id="rendez-vous">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="hero-kicker" data-i18n="rdvKicker">Prise de Rendez-vous en ligne</div>
+            <h2 class="section-title" data-i18n="rdvTitle">Choisissez votre créneau & confirmez sur WhatsApp</h2>
+          </div>
+        </div>
+
+        <div class="rdv-grid">
+          <form class="panel" id="rdv-form" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="care-select" data-i18n="lblCare">Soin ou consultation souhaité</label>
+                <select id="care-select"></select>
+              </div>
+              <div class="field">
+                <label for="rdv-date" data-i18n="lblDate">Date souhaitée</label>
+                <input type="date" id="rdv-date" required />
+              </div>
+              <div class="field">
+                <label for="rdv-slot" data-i18n="lblSlot">Créneau horaire</label>
+                <select id="rdv-slot">
+                  <option value="Matin (09h00 - 13h00)">Matin (09h00 - 13h00)</option>
+                  <option value="Après-midi (14h00 - 18h00)">Après-midi (14h00 - 18h00)</option>
+                  <option value="Fin de journée / Urgence">Fin de journée / Urgence</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pat-name" data-i18n="lblName">Nom complet du patient *</label>
+                <input type="text" id="pat-name" placeholder="Ex: Salma Benali" required />
+              </div>
+              <div class="field">
+                <label for="pat-phone" data-i18n="lblPhone">Téléphone / WhatsApp *</label>
+                <input type="tel" id="pat-phone" placeholder="+212 6..." required />
+              </div>
+              <div class="field full">
+                <label for="pat-note" data-i18n="lblNote">Précision ou urgence (optionnel)</label>
+                <input type="text" id="pat-note" placeholder="Ex: Douleur molaire, contrôle annuel, devis implant..." />
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel">
+            <h3 class="font-display" style="font-size:1.3rem;margin-bottom:14px;" data-i18n="sumHeading">Votre demande de RDV</h3>
+            <div class="quote-row tabular"><span data-i18n="sumCare">Soin</span><strong id="sum-care-name">-</strong></div>
+            <div class="quote-row tabular"><span data-i18n="sumDuration">Durée estimée</span><strong id="sum-duration">-</strong></div>
+            <div class="quote-row tabular"><span data-i18n="sumDate">Date souhaitée</span><strong id="sum-date">-</strong></div>
+            <div class="quote-row tabular"><span data-i18n="sumSlot">Créneau</span><strong id="sum-slot">Matin (09h00 - 13h00)</strong></div>
+            <div class="quote-total tabular">
+              <span data-i18n="sumTarif">À partir de</span>
+              <span id="sum-price">300 MAD</span>
+            </div>
+            <p id="form-err" style="display:none;color:#EF4444;font-size:0.84rem;font-weight:600;margin-bottom:10px;" data-i18n="errMsg">Merci d'indiquer votre nom et numéro WhatsApp.</p>
+            <button type="button" id="wa-submit" class="btn btn-primary" style="width:100%;" data-i18n="waBtn">Confirmer sur WhatsApp</button>
+            <div id="wa-ready-box">
+              <div data-i18n="waReadyText">Demande prête ! Cliquez pour envoyer au cabinet :</div>
+              <a id="wa-ready-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="hero-kicker" id="contact-city">Casablanca</div>
+            <h2 class="font-display" id="contact-name" style="font-size:1.65rem;margin-bottom:6px;">Cabinet Dentaire</h2>
+            <p id="contact-meta" style="color:var(--muted);font-size:0.94rem;">Casablanca</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp Cabinet</a>
+            <a id="ig-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="display:none;">Instagram ↗</a>
+            <a id="maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Itinéraire Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yr"></span> <span id="footer-brand">Cabinet Dentaire</span></span>
+      <span id="footer-phone"></span>
+    </div>
+  </footer>
+
+  <a id="wa-fab" href="#" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.15 4.2 4.3-1.12A10 10 0 1 0 12 2zm5.5 14.1c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.11.1-1.79-.12-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.3-.3.47-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.16 1.34z"/></svg>
+  </a>
+
+  <script>
+    const CLINICS = [{"name":"Centre Dentaire Elfaid","slug":"centre-dentaire-elfaid","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 67 68 44","wa":"212660676844","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Elfaid%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"EL","logoFile":""},{"name":"Cabinet Chahid Amina","slug":"cabinet-chahid-amina","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 63 80 60 88","wa":"212663806088","mapsUrl":"https://www.google.com/maps/search/Cabinet%20Chahid%20Amina%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"CA","logoFile":""},{"name":"Benjelloun Abdelilah","slug":"benjelloun-abdelilah","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 33 34 45 53","wa":"212633344553","mapsUrl":"https://www.google.com/maps/search/Benjelloun%20Abdelilah%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0F766E","secondary":"#064E3B","themeMode":"dark","style":"editorial-dark","notes":"","initials":"BA","logoFile":""},{"name":"Centre Dr Mouhibi","slug":"centre-dr-mouhibi","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 02 96 79 59","wa":"212702967959","mapsUrl":"https://www.google.com/maps/search/Centre%20Dr%20Mouhibi%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#1D4ED8","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"MO","logoFile":""},{"name":"Centre Dentaire Hay Hassani","slug":"centre-dentaire-hay-hassani","city":"Casablanca","address":"Hay Hassani, Casablanca","phone":"+212 6 64 91 30 01","wa":"212664913001","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Hay%20Hassani%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#451A03","themeMode":"light","style":"luxury-serif","notes":"","initials":"HH","logoFile":""},{"name":"Dr Chiker Houda","slug":"dr-chiker-houda","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 69 08 09 04","wa":"212669080904","mapsUrl":"https://www.google.com/maps/search/Dr%20Chiker%20Houda%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0891B2","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"","initials":"CH","logoFile":""},{"name":"Dr Berrada Mouhsine","slug":"dr-berrada-mouhsine","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 72 40 04 05","wa":"212672400405","mapsUrl":"https://www.google.com/maps/search/Dr%20Berrada%20Mouhsine%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#059669","secondary":"#065F46","themeMode":"light","style":"daylight-clean","notes":"","initials":"BM","logoFile":""},{"name":"Dr Safae Toulout","slug":"dr-safae-toulout","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 87 08 76 31","wa":"212687087631","mapsUrl":"https://www.google.com/maps/search/Dr%20Safae%20Toulout%20dentiste%20Mohammedia","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"ST","logoFile":""},{"name":"Dr Hakim Saloua","slug":"dr-hakim-saloua","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 60 92 33 88","wa":"212660923388","mapsUrl":"https://www.google.com/maps/search/Dr%20Hakim%20Saloua%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"HS","logoFile":""},{"name":"Centre Dentaire Les Iris","slug":"centre-dentaire-les-iris","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 71 82 63 28","wa":"212771826328","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Les%20Iris%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"LI","logoFile":""},{"name":"Clinique Californie Dr Lemseffer","slug":"clinique-californie-dr-lemseffer","city":"Casablanca","address":"Quartier Californie, Casablanca","phone":"+212 6 52 52 51 14","wa":"212652525114","mapsUrl":"https://www.google.com/maps/search/Clinique%20Californie%20Dr%20Lemseffer%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#1E293B","themeMode":"light","style":"luxury-serif","notes":"","initials":"CL","logoFile":""},{"name":"Centre Victoria","slug":"centre-victoria","city":"Bouskoura","address":"Victoria / Ville Verte, Bouskoura","phone":"+212 7 66 77 77 85","wa":"212766777785","mapsUrl":"https://www.google.com/maps/search/Centre%20Victoria%20dentiste%20Bouskoura","igHandle":"","igUrl":"","primary":"#1D4ED8","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"","initials":"VI","logoFile":""},{"name":"Centre Dentaire Rais","slug":"centre-dentaire-rais","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 32 74 55 01","wa":"212632745501","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Rais%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#451A03","themeMode":"light","style":"luxury-serif","notes":"","initials":"RA","logoFile":""},{"name":"Centre Dentaire Leghtas","slug":"centre-dentaire-leghtas","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 80 40 40 60","wa":"212680404060","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Leghtas%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0891B2","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"","initials":"LE","logoFile":""},{"name":"Docteur Abdellatif Amor","slug":"docteur-abdellatif-amor","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 32 52 54 44","wa":"212632525444","mapsUrl":"https://www.google.com/maps/search/Docteur%20Abdellatif%20Amor%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#059669","secondary":"#065F46","themeMode":"light","style":"daylight-clean","notes":"","initials":"AA","logoFile":""},{"name":"Centre Dentaire Alami","slug":"centre-dentaire-alami","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 70 73 37 61","wa":"212770733761","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Alami%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"AL","logoFile":""},{"name":"Centre Dentaire Laghlaly","slug":"centre-dentaire-laghlaly","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 20 40 25 25","wa":"212720402525","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Laghlaly%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"LA","logoFile":""},{"name":"Cabinet Dr Azim Sara","slug":"cabinet-dr-azim-sara","city":"Bouskoura","address":"Bouskoura, Maroc","phone":"+212 6 64 64 24 68","wa":"212664642468","mapsUrl":"https://www.google.com/maps/search/Cabinet%20Dr%20Azim%20Sara%20dentiste%20Bouskoura","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"AS","logoFile":""},{"name":"Centre Dentaire Sekkat","slug":"centre-dentaire-sekkat","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 69 20 30 15","wa":"212669203015","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Sekkat%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0F766E","secondary":"#064E3B","themeMode":"dark","style":"editorial-dark","notes":"","initials":"SE","logoFile":""},{"name":"Dr Akallal Meryem","slug":"dr-akallal-meryem","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 15 68 23 24","wa":"212615682324","mapsUrl":"https://www.google.com/maps/search/Dr%20Akallal%20Meryem%20dentiste%20Casablanca","igHandle":"@dr.akallalmeryem","igUrl":"https://www.instagram.com/dr.akallalmeryem/","primary":"#0D9488","secondary":"#115E59","themeMode":"light","style":"luxury-serif","notes":"","initials":"AM","logoFile":""},{"name":"Dr Chraibi Abdelmalek","slug":"dr-chraibi-abdelmalek","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 65 81 60 19","wa":"212665816019","mapsUrl":"https://www.google.com/maps/search/Dr%20Chraibi%20Abdelmalek%20dentiste%20Casablanca","igHandle":"@dentiste.casablanca","igUrl":"https://www.instagram.com/dentiste.casablanca/","primary":"#0284C7","secondary":"#0F172A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CA","logoFile":""},{"name":"Gauthier Smile Care","slug":"gauthier-smile-care","city":"Casablanca","address":"Quartier Gauthier, Casablanca","phone":"+212 6 94 43 71 95","wa":"212694437195","mapsUrl":"https://www.google.com/maps/search/Gauthier%20Smile%20Care%20dentiste%20Casablanca","igHandle":"@gauthier.smile.care","igUrl":"https://www.instagram.com/gauthier.smile.care/","primary":"#0F766E","secondary":"#0F172A","themeMode":"dark","style":"luxury-serif","notes":"","initials":"GS","logoFile":""},{"name":"Centre Dentaire MORTADA","slug":"centre-dentaire-mortada","city":"Casablanca","address":"Oulfa, Casablanca","phone":"+212 6 61 44 06 23","wa":"212661440623","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20MORTADA%20dentiste%20Casablanca","igHandle":"@centre_dentaire_mortada","igUrl":"https://www.instagram.com/centre_dentaire_mortada/","primary":"#1D4ED8","secondary":"#0F172A","themeMode":"light","style":"daylight-clean","notes":"","initials":"MO","logoFile":""},{"name":"ArtSmile","slug":"artsmile","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 88 12 16 59","wa":"212688121659","mapsUrl":"https://www.google.com/maps/search/ArtSmile%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"AR","logoFile":""},{"name":"Dr Chibraoui","slug":"dr-chibraoui","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 7 64 37 78 35","wa":"212764377835","mapsUrl":"https://www.google.com/maps/search/Dr%20Chibraoui%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"CH","logoFile":""},{"name":"Dr Boukhris Sara","slug":"dr-boukhris-sara","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 33 91 83 91","wa":"212633918391","mapsUrl":"https://www.google.com/maps/search/Dr%20Boukhris%20Sara%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"BS","logoFile":""},{"name":"Smilera Mohammedia","slug":"smilera-mohammedia","city":"Mohammedia","address":"Mohammedia, Maroc","phone":"+212 6 60 60 25 13","wa":"212660602513","mapsUrl":"https://www.google.com/maps/search/Smilera%20Mohammedia%20dentiste%20Mohammedia","igHandle":"","igUrl":"","primary":"#0F766E","secondary":"#064E3B","themeMode":"dark","style":"editorial-dark","notes":"","initials":"SM","logoFile":""},{"name":"House of Smiles","slug":"house-of-smiles","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 63 33 19 97","wa":"212663331997","mapsUrl":"https://www.google.com/maps/search/House%20of%20Smiles%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#0F172A","themeMode":"dark","style":"luxury-serif","notes":"","initials":"HO","logoFile":""},{"name":"Clinique dentaire Ramadan Nadia","slug":"clinique-dentaire-ramadan-nadia","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 89 86 15 20","wa":"212689861520","mapsUrl":"https://www.google.com/maps/search/Clinique%20dentaire%20Ramadan%20Nadia%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#B45309","secondary":"#451A03","themeMode":"light","style":"luxury-serif","notes":"","initials":"RN","logoFile":""},{"name":"Basma Orthodontiste (Dr Aoutnil)","slug":"basma-orthodontiste-dr-aoutnil","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 00 64 23 42","wa":"212600642342","mapsUrl":"https://www.google.com/maps/search/Basma%20Orthodontiste%20(Dr%20Aoutnil)%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0891B2","secondary":"#164E63","themeMode":"dark","style":"editorial-dark","notes":"Spécialité Orthodontie — mettre en avant aligneurs & ODF","initials":"BO","logoFile":""},{"name":"Oulfa Dental Clinic (Dr Soukaina)","slug":"oulfa-dental-clinic-dr-soukaina","city":"Casablanca","address":"Oulfa, Casablanca","phone":"+212 6 06 35 03 51","wa":"212606350351","mapsUrl":"https://www.google.com/maps/search/Oulfa%20Dental%20Clinic%20(Dr%20Soukaina)%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#059669","secondary":"#065F46","themeMode":"light","style":"daylight-clean","notes":"","initials":"OC","logoFile":""},{"name":"Geneva Dental Center Oulfa","slug":"geneva-dental-center-oulfa","city":"Casablanca","address":"Oulfa, Casablanca","phone":"+212 6 27 57 58 67","wa":"212627575867","mapsUrl":"https://www.google.com/maps/search/Geneva%20Dental%20Center%20Oulfa%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#4F46E5","secondary":"#312E81","themeMode":"light","style":"luxury-serif","notes":"","initials":"GO","logoFile":""},{"name":"Centre Dentaire Al Adarissa","slug":"centre-dentaire-al-adarissa","city":"Casablanca","address":"Sidi Moumen, Casablanca","phone":"+212 6 82 76 04 00","wa":"212682760400","mapsUrl":"https://www.google.com/maps/search/Centre%20Dentaire%20Al%20Adarissa%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0D9488","secondary":"#134E4A","themeMode":"light","style":"daylight-clean","notes":"","initials":"AA","logoFile":""},{"name":"Riad El Bernoussi Dental Center","slug":"riad-el-bernoussi-dental-center","city":"Casablanca","address":"Sidi Bernoussi, Casablanca","phone":"+212 6 84 84 33 34","wa":"212684843334","mapsUrl":"https://www.google.com/maps/search/Riad%20El%20Bernoussi%20Dental%20Center%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0C4A6E","themeMode":"light","style":"luxury-serif","notes":"","initials":"RE","logoFile":""},{"name":"Dentiste de garde Casablanca","slug":"dentiste-de-garde-casablanca","city":"Casablanca","address":"Casablanca — Urgences & Garde","phone":"+212 6 06 91 91 95","wa":"212606919195","mapsUrl":"https://www.google.com/maps/search/Dentiste%20de%20garde%20Casablanca%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#0284C7","secondary":"#0F172A","themeMode":"dark","style":"editorial-dark","notes":"Urgences dentaires — prise de RDV rapide mise en avant","initials":"DD","logoFile":""},{"name":"Dr Maaraf Salma","slug":"dr-maaraf-salma","city":"Casablanca","address":"Casablanca, Maroc","phone":"+212 6 81 18 15 38","wa":"212681181538","mapsUrl":"https://www.google.com/maps/search/Dr%20Maaraf%20Salma%20dentiste%20Casablanca","igHandle":"","igUrl":"","primary":"#1D4ED8","secondary":"#1E3A8A","themeMode":"light","style":"daylight-clean","notes":"Actuellement Linktree seul — site complet recommandé","initials":"MS","logoFile":""}];
+    const SERVICES = [{"id":"bilan-checkup","name":"Consultation & Bilan 3D","category":"Prévention","duration":"30 min","priceFrom":300,"summary":"Examen clinique complet, radiographie numérique et plan de traitement personnalisé.","img":"dental/checkup.jpg"},{"id":"blanchiment-led","name":"Détartrage & Blanchiment LED","category":"Esthétique","duration":"45 min","priceFrom":1500,"summary":"Soin doux par ultrasons et éclaircissement dentaire haute tolérance sans sensibilité.","img":"dental/whitening.jpg"},{"id":"implantologie","name":"Implantologie & Couronnes","category":"Chirurgie & Ortho","duration":"60 min","priceFrom":6500,"summary":"Implants en titane biocompatible et prothèses en zircone esthétique sur mesure.","img":"dental/implant.jpg"},{"id":"orthodontie-aligneurs","name":"Aligneurs Invisibles & ODF","category":"Chirurgie & Ortho","duration":"40 min","priceFrom":4500,"summary":"Correction discrète de l’alignement dentaire pour adultes, adolescents et enfants.","img":"dental/ortho.jpg"},{"id":"facettes-sourire","name":"Facettes & Smile Design","category":"Esthétique","duration":"50 min","priceFrom":3500,"summary":"Facettes céramiques ultra-fines conçues pour un sourire naturel et harmonieux.","img":"dental/veneers.jpg"},{"id":"soins-famille","name":"Soins Familiaux & Urgences","category":"Prévention","duration":"30 min","priceFrom":400,"summary":"Prise en charge rapide des douleurs dentaires, soins conservateurs et pédodontie.","img":"dental/family.jpg"}];
+
+    function accessibleInk(hex) {
+      const c = String(hex || '#0D9488').replace('#', '');
+      const full = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.padEnd(6, '0');
+      const n = parseInt(full, 16);
+      const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      const toLin = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+      const lum = 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+      return lum > 0.36 ? '#0B0D12' : '#FFFFFF';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const wantedSlug = params.get('c') || window.location.hash.replace(/^#/, '') || CLINICS[0].slug;
+    const ACTIVE = CLINICS.find((x) => x.slug === wantedSlug) || CLINICS[0];
+
+    const isLight = ACTIVE.themeMode === 'light';
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--bg', isLight ? '#F8FAFC' : '#0B0F14');
+    rootStyle.setProperty('--surface', isLight ? '#FFFFFF' : '#121821');
+    rootStyle.setProperty('--surface-2', isLight ? '#F1F5F9' : '#19222E');
+    rootStyle.setProperty('--header-bg', isLight ? 'rgba(248, 250, 252, 0.92)' : 'rgba(11, 15, 20, 0.92)');
+    rootStyle.setProperty('--ink', isLight ? '#0F172A' : '#F8FAFC');
+    rootStyle.setProperty('--muted', isLight ? '#475569' : '#94A3B8');
+    rootStyle.setProperty('--line', isLight ? 'rgba(15, 23, 42, 0.09)' : 'rgba(255, 255, 255, 0.09)');
+    rootStyle.setProperty('--accent', ACTIVE.primary);
+    rootStyle.setProperty('--accent-2', ACTIVE.secondary);
+    rootStyle.setProperty('--accent-ink', accessibleInk(ACTIVE.primary));
+
+    if (ACTIVE.style === 'luxury-serif') {
+      rootStyle.setProperty('--display-font', "'Cormorant Garamond', Georgia, serif");
+      rootStyle.setProperty('--radius-lg', '20px');
+      rootStyle.setProperty('--radius-md', '11px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(50% 45% at 85% 15%, ${ACTIVE.primary}20, transparent 70%)`);
+    } else if (ACTIVE.style === 'editorial-dark') {
+      rootStyle.setProperty('--display-font', "'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif");
+      rootStyle.setProperty('--radius-lg', '18px');
+      rootStyle.setProperty('--radius-md', '10px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(52% 45% at 80% 18%, ${ACTIVE.primary}20, transparent 70%)`);
+    } else {
+      rootStyle.setProperty('--display-font', "'Outfit', 'Plus Jakarta Sans', sans-serif");
+      rootStyle.setProperty('--radius-lg', '22px');
+      rootStyle.setProperty('--radius-md', '12px');
+      rootStyle.setProperty('--hero-glow', `radial-gradient(60% 50% at 15% 20%, ${ACTIVE.primary}18, transparent 70%)`);
+    }
+
+    document.title = ACTIVE.name + ' — Cabinet Dentaire à ' + ACTIVE.city;
+    document.getElementById('brand-name').textContent = ACTIVE.name;
+    document.getElementById('hero-city').textContent = ACTIVE.city;
+    document.getElementById('hero-phone').textContent = ACTIVE.phone;
+    document.getElementById('stage-meta').textContent = ACTIVE.city + ' · ' + ACTIVE.address;
+    document.getElementById('stage-title').textContent = ACTIVE.name;
+    document.getElementById('contact-city').textContent = ACTIVE.city;
+    document.getElementById('contact-name').textContent = ACTIVE.name;
+    document.getElementById('contact-meta').textContent = ACTIVE.address + ' · ' + ACTIVE.phone;
+    document.getElementById('footer-brand').textContent = ACTIVE.name + ' — ' + ACTIVE.city;
+    document.getElementById('footer-phone').textContent = ACTIVE.phone;
+
+    const heroSrv = SERVICES.find((s) => s.id === 'soins-famille') || SERVICES[0];
+    if (heroSrv) {
+      document.getElementById('hero-img').src = heroSrv.img;
+      document.getElementById('hero-img').alt = ACTIVE.name;
+    }
+
+    const markWrap = document.getElementById('brand-mark-wrap');
+    if (ACTIVE.logoFile) {
+      markWrap.innerHTML = `<img src="${ACTIVE.logoFile}" alt="${ACTIVE.name}" referrerpolicy="no-referrer" style="width:36px;height:36px;object-fit:cover;border-radius:9px;border:1px solid var(--line);flex-shrink:0;" />`;
+    } else {
+      markWrap.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;"><rect width="36" height="36" rx="9" fill="${ACTIVE.secondary}"/><rect x="2.5" y="2.5" width="31" height="31" rx="7" stroke="${ACTIVE.primary}" stroke-width="1.8"/><text x="18" y="22.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="${ACTIVE.primary}">${ACTIVE.initials}</text></svg>`;
+    }
+
+    const waHref = 'https://wa.me/' + ACTIVE.wa;
+    document.getElementById('wa-direct-btn').href = waHref;
+    document.getElementById('wa-fab').href = waHref;
+    document.getElementById('maps-btn').href = ACTIVE.mapsUrl;
+    if (ACTIVE.igUrl) {
+      const ig = document.getElementById('ig-btn');
+      ig.href = ACTIVE.igUrl;
+      ig.textContent = (ACTIVE.igHandle || 'Instagram') + ' ↗';
+      ig.style.display = 'inline-flex';
+    }
+
+    const I18N = {
+      fr: {
+        navCare: 'Soins & Spécialités', navRdv: 'Rendez-vous', navContact: 'Cabinet & Maps', ctaRdv: 'Prendre RDV',
+        locPrefix: 'Cabinet Dentaire à', heroKicker: 'Soins Dentaires, Esthétique & Implantologie',
+        heroTitle: 'Votre sourire entre des mains expertes à ' + ACTIVE.city,
+        heroDesc: 'Plateau technique de dernière génération, protocoles d’hygiène stricts, soins sans douleur et prise de rendez-vous immédiate sur WhatsApp.',
+        heroCta1: 'Prendre rendez-vous', heroCta2: 'Découvrir nos soins',
+        hl1: 'Radiologie & Scanner 3D', hl2: 'Stérilisation certifiée', hl3: 'Urgences prises en charge',
+        stageSub: 'Consultations sur RDV & Urgences', heroBookBtn: 'Réserver un créneau',
+        kpi1: 'Pôles de soins dentaires', kpi2: 'Stérilisation autoclave classe B',
+        kpi3: 'Diagnostic numérique & imagerie', kpi4: 'Confirmation RDV sur WhatsApp',
+        careKicker: 'Nos Spécialités', careTitle: 'Des soins dentaires complets et rassurants', catAll: 'Tous',
+        rdvKicker: 'Prise de Rendez-vous en ligne', rdvTitle: 'Choisissez votre créneau & confirmez sur WhatsApp',
+        lblCare: 'Soin ou consultation souhaité', lblDate: 'Date souhaitée', lblSlot: 'Créneau horaire',
+        lblName: 'Nom complet du patient *', lblPhone: 'Téléphone / WhatsApp *', lblNote: 'Précision ou urgence (optionnel)',
+        sumHeading: 'Votre demande de RDV', sumCare: 'Soin', sumDuration: 'Durée estimée', sumDate: 'Date souhaitée', sumSlot: 'Créneau', sumTarif: 'À partir de',
+        errMsg: "Merci d'indiquer votre nom et numéro WhatsApp.", waBtn: 'Confirmer sur WhatsApp',
+        waReadyText: 'Demande prête ! Cliquez pour envoyer au cabinet :'
+      },
+      en: {
+        navCare: 'Treatments', navRdv: 'Book Visit', navContact: 'Clinic & Maps', ctaRdv: 'Book Now',
+        locPrefix: 'Dental Clinic in', heroKicker: 'Preventive Care, Aesthetics & Implantology',
+        heroTitle: 'Trusted dental care for your smile in ' + ACTIVE.city,
+        heroDesc: 'Digital 3D diagnostics, strict hospital-grade sterilization, gentle treatments, and instant WhatsApp appointment booking.',
+        heroCta1: 'Book Appointment', heroCta2: 'View Treatments',
+        hl1: '3D Digital X-Ray', hl2: 'Certified Sterilization', hl3: 'Dental Emergencies',
+        stageSub: 'Scheduled Visits & Urgent Care', heroBookBtn: 'Reserve a Slot',
+        kpi1: 'Dental Specialties', kpi2: 'Class-B Autoclave Hygiene',
+        kpi3: 'Digital 3D Imaging', kpi4: 'Instant WhatsApp Booking',
+        careKicker: 'Clinical Services', careTitle: 'Modern gentle dental treatments', catAll: 'All',
+        rdvKicker: 'Online Appointment', rdvTitle: 'Pick your preferred slot & confirm via WhatsApp',
+        lblCare: 'Requested Treatment', lblDate: 'Preferred Date', lblSlot: 'Time Window',
+        lblName: 'Patient Full Name *', lblPhone: 'Phone / WhatsApp *', lblNote: 'Notes or urgency (optional)',
+        sumHeading: 'Appointment Summary', sumCare: 'Treatment', sumDuration: 'Est. Duration', sumDate: 'Date', sumSlot: 'Time Slot', sumTarif: 'Starting from',
+        errMsg: 'Please enter your name and WhatsApp number.', waBtn: 'Confirm on WhatsApp',
+        waReadyText: 'Request ready! Click below to message the clinic:'
+      },
+      ar: {
+        navCare: 'العلاجات والتخصصات', navRdv: 'حجز موعد', navContact: 'العيادة والخريطة', ctaRdv: 'احجز موعداً',
+        locPrefix: 'عيادة طب الأسنان في', heroKicker: 'العلاجات الوقائية، تجميل الابتسامة وزراعة الأسنان',
+        heroTitle: 'ابتسامتك بين أيدٍ خبيرة في ' + ACTIVE.city,
+        heroDesc: 'أحدث التقنيات الرقمية، تعقيم طبي معتمد، علاجات بدون ألم وحجز موعد فوري مباشرة عبر واتساب.',
+        heroCta1: 'احجز موعدك الآن', heroCta2: 'اكتشف العلاجات',
+        hl1: 'فحص وتشخيص رقمي 3D', hl2: 'تعقيم طبي معتمد', hl3: 'استقبال الحالات المستعجلة',
+        stageSub: 'مواعيد واستشارات طبية', heroBookBtn: 'اختر التوقيت',
+        kpi1: 'تخصصات طبية متكاملة', kpi2: 'تعقيم أوتوكلاف طبي',
+        kpi3: 'أشعة وتشخيص رقمي', kpi4: 'تأكيد الموعد عبر واتساب',
+        careKicker: 'تخصصات العيادة', careTitle: 'عناية شاملة ومطمئنة لصحة أسنانك', catAll: 'الكل',
+        rdvKicker: 'حجز المواعيد أونلاين', rdvTitle: 'اختر اليوم والتوقيت وأكّد عبر واتساب',
+        lblCare: 'نوع العلاج المطلوب', lblDate: 'التاريخ المطلوب', lblSlot: 'الفترة الزمنية',
+        lblName: 'الاسم الكامل للمريض *', lblPhone: 'الهاتف / واتساب *', lblNote: 'ملاحظات أو حالة مستعجلة (اختياري)',
+        sumHeading: 'ملخص طلب الموعد', sumCare: 'العلاج', sumDuration: 'المدة التقديرية', sumDate: 'التاريخ', sumSlot: 'التوقيت', sumTarif: 'ابتداءً من',
+        errMsg: 'يرجى إدخال الاسم ورقم الواتساب.', waBtn: 'تأكيد عبر واتساب',
+        waReadyText: 'الطلب جاهز! اضغط لإرساله إلى العيادة:'
+      }
+    };
+
+    document.querySelector('[data-i18n="heroTitle"]').textContent = I18N.fr.heroTitle;
+    document.getElementById('yr').textContent = String(new Date().getFullYear());
+
+    const careGrid = document.getElementById('care-grid');
+    const careSelect = document.getElementById('care-select');
+    SERVICES.forEach((srv) => {
+      const card = document.createElement('article');
+      card.className = 'care-card';
+      card.setAttribute('data-cat', srv.category);
+      card.innerHTML = `
+        <div class="care-photo"><img src="${srv.img}" alt="${srv.name}" referrerpolicy="no-referrer" /></div>
+        <div class="care-body">
+          <div class="care-meta"><strong>${srv.category}</strong><span>·</span><span>${srv.duration}</span></div>
+          <h3 class="care-title">${srv.name}</h3>
+          <p class="care-desc">${srv.summary}</p>
+          <div class="care-foot">
+            <span class="care-price tabular">Dès ${srv.priceFrom} MAD</span>
+            <button type="button" class="btn btn-primary pick-care" data-id="${srv.id}">Choisir</button>
+          </div>
+        </div>
+      `;
+      careGrid.appendChild(card);
+
+      const opt = document.createElement('option');
+      opt.value = srv.id;
+      opt.textContent = `${srv.name} (${srv.duration})`;
+      careSelect.appendChild(opt);
+    });
+
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.care-card').forEach((card) => {
+          card.classList.toggle('is-hidden', cat !== 'all' && card.getAttribute('data-cat') !== cat);
+        });
+      });
+    });
+
+    const rdvDate = document.getElementById('rdv-date');
+    const rdvSlot = document.getElementById('rdv-slot');
+    const tomorrow = new Date(Date.now() + 86400000);
+    rdvDate.value = tomorrow.toISOString().slice(0, 10);
+
+    function updateSummary() {
+      const srv = SERVICES.find((s) => s.id === careSelect.value) || SERVICES[0];
+      document.getElementById('sum-care-name').textContent = srv.name;
+      document.getElementById('sum-duration').textContent = srv.duration;
+      document.getElementById('sum-date').textContent = rdvDate.value || '-';
+      document.getElementById('sum-slot').textContent = rdvSlot.value;
+      document.getElementById('sum-price').textContent = srv.priceFrom + ' MAD';
+    }
+
+    document.querySelectorAll('.pick-care').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        careSelect.value = btn.getAttribute('data-id');
+        updateSummary();
+        document.getElementById('rendez-vous').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    [careSelect, rdvDate, rdvSlot].forEach((el) => el.addEventListener('change', updateSummary));
+    updateSummary();
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+    });
+
+    document.getElementById('wa-submit').addEventListener('click', () => {
+      const name = document.getElementById('pat-name').value.trim();
+      const phone = document.getElementById('pat-phone').value.trim();
+      const note = document.getElementById('pat-note').value.trim();
+      const err = document.getElementById('form-err');
+      if (!name || !phone) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      const srv = SERVICES.find((s) => s.id === careSelect.value) || SERVICES[0];
+      const msg = `Salam ${ACTIVE.name}, je souhaite prendre un rendez-vous :\n- Soin : ${srv.name}\n- Date souhaitée : ${rdvDate.value}\n- Créneau : ${rdvSlot.value}\n- Patient : ${name}\n- Tél : ${phone}${note ? '\n- Note : ' + note : ''}`;
+      const waUrl = `https://wa.me/${ACTIVE.wa}?text=${encodeURIComponent(msg)}`;
+      const link = document.getElementById('wa-ready-link');
+      link.href = waUrl;
+      document.getElementById('wa-ready-box').classList.add('visible');
+      link.click();
+    });
+  </script>
+</body>
+</html>
